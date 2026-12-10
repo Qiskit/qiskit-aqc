@@ -15,14 +15,14 @@ import pytest
 from qiskit.circuit.library import CXGate, XGate
 from qiskit.providers.basic_provider import BasicSimulator
 
-from qiskit_addon_aqc_tensor.simulation import (
+from qiskit_aqc.simulation import (
     compute_overlap,
     tensornetwork_from_circuit,
 )
-from qiskit_addon_aqc_tensor.simulation.abstract import (
+from qiskit_aqc.simulation.abstract import (
     _compute_overlap_with_local_gate_applied,
 )
-from qiskit_addon_aqc_tensor.simulation.aer import (
+from qiskit_aqc.simulation.aer import (
     QiskitAerSimulationSettings,
     is_aer_available,
 )

@@ -12,11 +12,11 @@
 
 import pytest
 
-from qiskit_addon_aqc_tensor.simulation.aer import (
+from qiskit_aqc.simulation.aer import (
     QiskitAerSimulationSettings,
     is_aer_available,
 )
-from qiskit_addon_aqc_tensor.simulation.quimb import QuimbSimulator, is_quimb_available
+from qiskit_aqc.simulation.quimb import QuimbSimulator, is_quimb_available
 
 ###
 # Perform slow imports lazily as fixtures

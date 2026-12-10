@@ -1,13 +1,13 @@
 ################################################################
-Objective function(s) (:mod:`qiskit_addon_aqc_tensor.objective`)
+Objective function(s) (:mod:`qiskit_aqc.objective`)
 ################################################################
 
-.. automodule:: qiskit_addon_aqc_tensor.objective
+.. automodule:: qiskit_aqc.objective
    :no-members:
    :no-inherited-members:
    :no-special-members:
 
-.. currentmodule:: qiskit_addon_aqc_tensor.objective
+.. currentmodule:: qiskit_aqc.objective
 
 .. autoclass:: MaximizeStateFidelity
 .. autoclass:: OneMinusFidelity

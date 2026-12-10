@@ -21,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-import qiskit_addon_aqc_tensor
+import qiskit_aqc
 
 project = "AQC-Tensor"
 copyright = "2024"  # pylint: disable=redefined-builtin
@@ -31,7 +31,7 @@ _rootdir = Path(__file__).parent.parent
 sys.path.insert(0, str(_rootdir))
 
 # The full version, including alpha/beta/rc tags
-release = qiskit_addon_aqc_tensor.__version__
+release = qiskit_aqc.__version__
 # The short X.Y version
 version = ".".join(release.split(".")[:2])
 
@@ -60,7 +60,7 @@ numfig_format = {"table": "Table %s"}
 language = "en"
 pygments_style = "colorful"
 add_module_names = False
-modindex_common_prefix = ["qiskit_addon_aqc_tensor."]
+modindex_common_prefix = ["qiskit_aqc."]
 
 html_theme = "qiskit-ecosystem"
 html_title = f"{project} {release}"
@@ -176,7 +176,7 @@ def linkcode_resolve(domain, info):
 
     module_name = info["module"]
     module = sys.modules.get(module_name)
-    if module is None or "qiskit_addon_aqc_tensor" not in module_name:
+    if module is None or "qiskit_aqc" not in module_name:
         return None
 
     def is_valid_code_object(obj):
@@ -201,9 +201,9 @@ def linkcode_resolve(domain, info):
         full_file_name = inspect.getsourcefile(obj)
     except TypeError:
         return None
-    if full_file_name is None or "/qiskit_addon_aqc_tensor/" not in full_file_name:
+    if full_file_name is None or "/qiskit_aqc/" not in full_file_name:
         return None
-    file_name = full_file_name.split("/qiskit_addon_aqc_tensor/")[-1]
+    file_name = full_file_name.split("/qiskit_aqc/")[-1]
 
     try:
         source, lineno = inspect.getsourcelines(obj)
@@ -212,4 +212,4 @@ def linkcode_resolve(domain, info):
     else:
         ending_lineno = lineno + len(source) - 1
         linespec = f"#L{lineno}-L{ending_lineno}"
-    return f"https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/{GITHUB_BRANCH}/qiskit_addon_aqc_tensor/{file_name}{linespec}"
+    return f"https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/{GITHUB_BRANCH}/qiskit_aqc/{file_name}{linespec}"

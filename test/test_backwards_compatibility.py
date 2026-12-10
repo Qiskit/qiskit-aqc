@@ -27,7 +27,7 @@ Additionally, all below tests should be excluded from coverage calculations.
 
 import pytest
 
-from qiskit_addon_aqc_tensor.simulation.aer import is_aer_available
+from qiskit_aqc.simulation.aer import is_aer_available
 
 
 @pytest.mark.skipif(not is_aer_available(), reason="qiskit-aer is not installed")
@@ -86,7 +86,7 @@ def test_v0_1_tutorial_workflow():
         time=aqc_evolution_time,
     )
 
-    from qiskit_addon_aqc_tensor import generate_ansatz_from_circuit
+    from qiskit_aqc import generate_ansatz_from_circuit
 
     aqc_ansatz_num_trotter_steps = 1
 
@@ -107,18 +107,18 @@ def test_v0_1_tutorial_workflow():
         matrix_product_state_max_bond_dimension=100,
     )
 
-    from qiskit_addon_aqc_tensor.simulation import tensornetwork_from_circuit
+    from qiskit_aqc.simulation import tensornetwork_from_circuit
 
     aqc_target_mps = tensornetwork_from_circuit(aqc_target_circuit, simulator_settings)
 
-    from qiskit_addon_aqc_tensor.simulation import compute_overlap
+    from qiskit_aqc.simulation import compute_overlap
 
     comparison_mps = tensornetwork_from_circuit(comparison_circuit, simulator_settings)
     comparison_fidelity = abs(compute_overlap(comparison_mps, aqc_target_mps)) ** 2
 
     from scipy.optimize import OptimizeResult, minimize
 
-    from qiskit_addon_aqc_tensor.objective import OneMinusFidelity
+    from qiskit_aqc.objective import OneMinusFidelity
 
     objective = OneMinusFidelity(aqc_target_mps, aqc_ansatz, simulator_settings)
 

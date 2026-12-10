@@ -14,13 +14,13 @@
 # and then have a single test return success.  These lines ensure that the
 # `__all__` list in each module refers to something that actually exists
 # and is imported by the module.
-from qiskit_addon_aqc_tensor import *
-from qiskit_addon_aqc_tensor.ansatz_generation import *
-from qiskit_addon_aqc_tensor.objective import *
-from qiskit_addon_aqc_tensor.simulation import *
-from qiskit_addon_aqc_tensor.simulation.aer import *
-from qiskit_addon_aqc_tensor.simulation.explicit_gradient import *
-from qiskit_addon_aqc_tensor.simulation.quimb import *
+from qiskit_aqc import *
+from qiskit_aqc.ansatz_generation import *
+from qiskit_aqc.objective import *
+from qiskit_aqc.simulation import *
+from qiskit_aqc.simulation.aer import *
+from qiskit_aqc.simulation.explicit_gradient import *
+from qiskit_aqc.simulation.quimb import *
 
 
 def test_star_imports():

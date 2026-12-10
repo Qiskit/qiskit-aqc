@@ -19,7 +19,7 @@ from importlib.metadata import PackageNotFoundError, version
 from .ansatz_generation import generate_ansatz_from_circuit, parametrize_circuit
 
 try:
-    __version__ = version("qiskit-addon-aqc-tensor")
+    __version__ = version("qiskit-aqc")
 except PackageNotFoundError:  # pragma: no cover
     # Package is not installed
     pass

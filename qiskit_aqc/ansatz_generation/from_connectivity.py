@@ -79,7 +79,7 @@ class ZXZ(OneQubitAnsatzBlock):
        :context: reset
 
        from qiskit.circuit import ParameterVector, QuantumCircuit
-       from qiskit_addon_aqc_tensor.ansatz_generation import ZXZ
+       from qiskit_aqc.ansatz_generation import ZXZ
 
        qc = QuantumCircuit(1)
        qc.append(ZXZ(ParameterVector("x", 3)), (0,))
@@ -113,7 +113,7 @@ class KAK(TwoQubitAnsatzBlock):
        :context: reset
 
        from qiskit.circuit import ParameterVector, QuantumCircuit
-       from qiskit_addon_aqc_tensor.ansatz_generation import KAK
+       from qiskit_aqc.ansatz_generation import KAK
 
        qc = QuantumCircuit(2)
        qc.append(KAK(ParameterVector("x", 3)), (0, 1))
@@ -217,7 +217,7 @@ def generate_ansatz_from_circuit(
        :include-source:
        :context: close-figs
 
-       from qiskit_addon_aqc_tensor import generate_ansatz_from_circuit
+       from qiskit_aqc import generate_ansatz_from_circuit
 
        ansatz, initial_params = generate_ansatz_from_circuit(
            qc, qubits_initially_zero=True, parameter_name="x"
@@ -265,7 +265,7 @@ def generate_ansatz_from_circuit(
        :include-source:
        :context: close-figs
 
-       from qiskit_addon_aqc_tensor import generate_ansatz_from_circuit
+       from qiskit_aqc import generate_ansatz_from_circuit
 
        ansatz, initial_params = generate_ansatz_from_circuit(
            good_circuit, qubits_initially_zero=True, parameter_name="x"

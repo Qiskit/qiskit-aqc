@@ -16,7 +16,7 @@ from qiskit import QuantumCircuit
 
 # TODO: restore with the assertion in test_random_circuit_statevector (see #184)
 # from qiskit.quantum_info import Statevector
-from qiskit_addon_aqc_tensor.simulation import (
+from qiskit_aqc.simulation import (
     tensornetwork_from_circuit,
 )
 

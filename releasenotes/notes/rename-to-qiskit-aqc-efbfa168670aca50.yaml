@@ -1,0 +1,6 @@
+---
+upgrade:
+  - |
+    This package has been renamed from ``qiskit-addon-aqc-tensor`` to
+    ``qiskit-aqc``.  Imports change from ``qiskit_addon_aqc_tensor`` to
+    ``qiskit_aqc``.
