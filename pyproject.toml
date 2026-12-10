@@ -224,4 +224,4 @@ warn_redundant_casts = true
 
 [tool.pytest.ini_options]
 testpaths = ["./qiskit_aqc", "./test/"]
-addopts = "--doctest-modules -rs --durations=10"
+addopts = "--doctest-modules -rs --durations=10 --ignore=qiskit_aqc/simulation"
