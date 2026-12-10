@@ -18,7 +18,8 @@ jobs:
     strategy:
       max-parallel: 4
       matrix:
-        os: [ubuntu-latest]
+        # setup-python no longer provides 3.9 for ubuntu-latest.
+        os: [ubuntu-24.04]
         python-version: [3.9]
     steps:
       - uses: actions/checkout@v6
