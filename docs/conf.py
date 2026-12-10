@@ -51,7 +51,6 @@ extensions = [
     "reno.sphinxext",
     "nbsphinx",
     "sphinx_copybutton",
-    "sphinx_reredirects",
     "sphinx.ext.intersphinx",
     "qiskit_sphinx_theme",
 ]
@@ -100,28 +99,6 @@ exclude_patterns = [
 # matplotlib.sphinxext.plot_directive options
 plot_html_show_formats = False
 plot_formats = ["svg"]
-
-# ----------------------------------------------------------------------------------
-# Redirects
-# ----------------------------------------------------------------------------------
-
-_inlined_apis = [
-    ("qiskit_addon_aqc_tensor.objective", "MaximizeStateFidelity"),
-    ("qiskit_addon_aqc_tensor.simulation", "TensorNetworkState"),
-    ("qiskit_addon_aqc_tensor.simulation", "TensorNetworkSimulationSettings"),
-    ("qiskit_addon_aqc_tensor.simulation", "tensornetwork_from_circuit"),
-    ("qiskit_addon_aqc_tensor.simulation", "apply_circuit_to_state"),
-    ("qiskit_addon_aqc_tensor.simulation", "compute_overlap"),
-]
-
-redirects = {
-    "stubs/qiskit_addon_aqc_tensor.ansatz_generation.generate_ansatz_from_circuit": "../apidocs/qiskit-addon-aqc-tensor.html#qiskit_addon_aqc_tensor.generate_ansatz_from_circuit",
-    **{
-        f"stubs/{module}.{name}": f"../apidocs/{module.split('.')[-1]}.html#{module}.{name}"
-        for module, name in _inlined_apis
-    },
-}
-
 
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
