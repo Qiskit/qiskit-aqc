@@ -1,0 +1,15 @@
+---
+prelude: >
+  This is the final release under the name ``qiskit-addon-aqc-tensor``.  The
+  package has been renamed to ``qiskit-aqc``.
+deprecations:
+  - |
+    The ``qiskit-addon-aqc-tensor`` package is deprecated and now warns on
+    import.  It has been renamed to ``qiskit-aqc``.  Imports change as
+    follows:
+
+    * ``qiskit_addon_aqc_tensor`` becomes ``qiskit_aqc``.
+    * ``qiskit_addon_aqc_tensor.simulation`` becomes ``qiskit_aqc.tensor``,
+      and likewise for its submodules, such as
+      ``qiskit_addon_aqc_tensor.simulation.quimb``, which becomes
+      ``qiskit_aqc.tensor.quimb``.
