@@ -37,7 +37,7 @@ from qiskit_aqc.simulation.aer import is_aer_available
 def test_v0_1_tutorial_workflow():
     """v0.1 tutorial workflow, using ``OneMinusFidelity``
 
-    https://qiskit.github.io/qiskit-addon-aqc-tensor/tutorials/01_initial_state_aqc.html
+    https://qiskit.github.io/qiskit-aqc/tutorials/01_initial_state_aqc.html
     """
     from qiskit.transpiler import CouplingMap
     from qiskit_addon_utils.problem_generators import generate_xyz_hamiltonian

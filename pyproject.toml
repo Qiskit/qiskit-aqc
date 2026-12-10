@@ -124,8 +124,8 @@ notebook-dependencies = [
 ]
 
 [project.urls]
-"Documentation" = "https://qiskit.github.io/qiskit-addon-aqc-tensor/"
-"Repository" = "https://github.com/Qiskit/qiskit-addon-aqc-tensor"
+"Documentation" = "https://qiskit.github.io/qiskit-aqc/"
+"Repository" = "https://github.com/Qiskit/qiskit-aqc"
 
 [tool.hatch.build.targets.wheel]
 only-include = [

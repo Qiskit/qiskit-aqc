@@ -23,7 +23,7 @@ from pathlib import Path
 
 import qiskit_aqc
 
-project = "AQC-Tensor"
+project = "Qiskit AQC"
 copyright = "2024"  # pylint: disable=redefined-builtin
 author = "IBM Quantum"
 
@@ -212,4 +212,4 @@ def linkcode_resolve(domain, info):
     else:
         ending_lineno = lineno + len(source) - 1
         linespec = f"#L{lineno}-L{ending_lineno}"
-    return f"https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/{GITHUB_BRANCH}/qiskit_aqc/{file_name}{linespec}"
+    return f"https://github.com/Qiskit/qiskit-aqc/tree/{GITHUB_BRANCH}/qiskit_aqc/{file_name}{linespec}"

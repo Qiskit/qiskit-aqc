@@ -171,7 +171,7 @@ def generate_ansatz_from_circuit(
     r"""Generate an ansatz from the two-qubit connectivity structure of a circuit.
 
     See the `explanatatory material
-    <https://qiskit.github.io/qiskit-addon-aqc-tensor/explanation/index.html#ansatz-generation-motivation>`__
+    <https://qiskit.github.io/qiskit-aqc/explanation/index.html#ansatz-generation-motivation>`__
     for motivation.
 
     Args:
@@ -311,7 +311,7 @@ def generate_ansatz_from_circuit(
             d = TwoQubitWeylDecomposition(mat)
         except QiskitError as exc:
             # Try again with the transpiled circuit.  See
-            # https://github.com/Qiskit/qiskit-addon-aqc-tensor/pull/100
+            # https://github.com/Qiskit/qiskit-aqc/pull/100
             logger.warning(
                 "M2 diagonalization has failed with the following non-fatal exception:",
                 exc_info=exc,

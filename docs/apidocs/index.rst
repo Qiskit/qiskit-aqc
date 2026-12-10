@@ -1,5 +1,5 @@
 =========================================
-``qiskit-addon-aqc-tensor`` API Reference
+``qiskit-aqc`` API Reference
 =========================================
 
 .. toctree::

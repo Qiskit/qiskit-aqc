@@ -38,12 +38,12 @@ Note: If you are using Windows, use the following commands in PowerShell:
 Option 1: Pip installation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Upgrade pip and install the AQC-Tensor package.  To meaningfully use the package, you must also install at least one tensor network backend.  The following snippet installs the addon, along with quimb (for tensor network support) and jax (for automatic differentiation).
+Upgrade pip and install the AQC-Tensor package.  To meaningfully use the package, you must also install at least one tensor network backend.  The following snippet installs the package, along with quimb (for tensor network support) and jax (for automatic differentiation).
 
 .. code:: sh
 
     pip install --upgrade pip
-    pip install 'qiskit-addon-aqc-tensor[quimb-jax]'
+    pip install 'qiskit-aqc[quimb-jax]'
 
 
 .. _Option 2:
@@ -57,14 +57,14 @@ In either case, the first step is to clone the AQC-Tensor repository.
 
 .. code:: sh
 
-    git clone git@github.com:Qiskit/qiskit-addon-aqc-tensor.git
+    git clone git@github.com:Qiskit/qiskit-aqc.git
 
 Next, upgrade pip and enter the repository.
 
 .. code:: sh
 
     pip install --upgrade pip
-    cd qiskit-addon-aqc-tensor
+    cd qiskit-aqc
 
 The next step is to install AQC-Tensor to the virtual environment. If you plan on running the tutorials, install the
 notebook dependencies in order to run all the visualizations in the notebooks.

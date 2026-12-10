@@ -3,7 +3,7 @@ Approximate quantum compilation with tensor networks (AQC-Tensor)
 #################################################################
 
 
-With the AQC-Tensor addon, you can perform approximate quantum compilation by using tensor networks,
+With Qiskit AQC, you can perform approximate quantum compilation by using tensor networks,
 a technique that was introduced in `arXiv:2301.08609 <https://arxiv.org/abs/2301.08609>`__.
 
 Specifically, with this package you can compile the *initial portion* of a circuit into a nearly equivalent approximation of that circuit, but with fewer layers.
@@ -20,7 +20,7 @@ It has been tested primarily on Trotter circuits to date.  It might, however, be
 Developer guide
 ---------------
 
-The developer guide is located at `CONTRIBUTING.md <https://github.com/Qiskit/qiskit-addon-aqc-tensor/blob/main/CONTRIBUTING.md>`__ in the root of this project's repository.
+The developer guide is located at `CONTRIBUTING.md <https://github.com/Qiskit/qiskit-aqc/blob/main/CONTRIBUTING.md>`__ in the root of this project's repository.
 
 Citing this project
 -------------------
@@ -42,5 +42,5 @@ Contents
    Explanatory Material <explanation/index>
    API Reference <apidocs/index>
    How-To Guides <how-tos/index>
-   GitHub <https://github.com/Qiskit/qiskit-addon-aqc-tensor>
+   GitHub <https://github.com/Qiskit/qiskit-aqc>
    Release Notes <release-notes>

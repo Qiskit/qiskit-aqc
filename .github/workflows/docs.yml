@@ -51,12 +51,12 @@ jobs:
         shell: bash
         run: |
           mkdir artifact
-          cp -a docs/_build/html artifact/qiskit-addon-aqc-tensor-htmldocs
+          cp -a docs/_build/html artifact/qiskit-aqc-htmldocs
       - name: Upload nice docs artifact
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: qiskit-addon-aqc-tensor-htmldocs
+          name: qiskit-aqc-htmldocs
           path: ./artifact
 
   doctest:

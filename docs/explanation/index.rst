@@ -7,7 +7,7 @@ Explanatory material on AQC-Tensor
 Background
 ----------
 
-With this Qiskit addon, you can compress the *initial portion* of a circuit
+With this package, you can compress the *initial portion* of a circuit
 using Approximate Quantum Compilation (AQC) with tensor networks,
 following the method introduced by Ref. [1]_.
 
@@ -120,7 +120,7 @@ For this reason, if you are attempting to experiment with AQC-Tensor on a toy pr
 Objective function
 ~~~~~~~~~~~~~~~~~~
 
-Currently, this addon provides one very simple objective, :class:`.MaximizeStateFidelity`, whose :meth:`~.MaximizeStateFidelity.loss_function` is equivalent to Eq. (7) in Ref. [1]_.  When called with an array of parameters, the :meth:`~.MaximizeStateFidelity.loss_function` method returns the value and gradient of the objective function as a 2-tuple.
+Currently, this package provides one very simple objective, :class:`.MaximizeStateFidelity`, whose :meth:`~.MaximizeStateFidelity.loss_function` is equivalent to Eq. (7) in Ref. [1]_.  When called with an array of parameters, the :meth:`~.MaximizeStateFidelity.loss_function` method returns the value and gradient of the objective function as a 2-tuple.
 
 Gradient
 ~~~~~~~~
