@@ -1,0 +1,5 @@
+---
+prelude: >
+  This is the first release under the name ``qiskit-aqc``.  Earlier releases
+  were published as ``qiskit-addon-aqc-tensor``.  See the upgrade notes below
+  for how imports change.
