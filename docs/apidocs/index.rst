@@ -7,6 +7,6 @@
 
    ansatz_generation
    objective
-   simulation
-   simulation-aer
-   simulation-quimb
+   tensor
+   tensor-aer
+   tensor-quimb

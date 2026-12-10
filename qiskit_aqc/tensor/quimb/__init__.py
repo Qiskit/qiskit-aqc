@@ -93,7 +93,7 @@ class QuimbSimulator(TensorNetworkSimulationSettings):
 
        from functools import partial
        import quimb.tensor
-       from qiskit_aqc.simulation.quimb import QuimbSimulator
+       from qiskit_aqc.tensor.quimb import QuimbSimulator
 
        simulator_settings = QuimbSimulator(
            partial(

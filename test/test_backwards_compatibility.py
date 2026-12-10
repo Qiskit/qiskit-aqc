@@ -27,7 +27,7 @@ Additionally, all below tests should be excluded from coverage calculations.
 
 import pytest
 
-from qiskit_aqc.simulation.aer import is_aer_available
+from qiskit_aqc.tensor.aer import is_aer_available
 
 
 @pytest.mark.skipif(not is_aer_available(), reason="qiskit-aer is not installed")
@@ -107,11 +107,11 @@ def test_v0_1_tutorial_workflow():
         matrix_product_state_max_bond_dimension=100,
     )
 
-    from qiskit_aqc.simulation import tensornetwork_from_circuit
+    from qiskit_aqc.tensor import tensornetwork_from_circuit
 
     aqc_target_mps = tensornetwork_from_circuit(aqc_target_circuit, simulator_settings)
 
-    from qiskit_aqc.simulation import compute_overlap
+    from qiskit_aqc.tensor import compute_overlap
 
     comparison_mps = tensornetwork_from_circuit(comparison_circuit, simulator_settings)
     comparison_fidelity = abs(compute_overlap(comparison_mps, aqc_target_mps)) ** 2

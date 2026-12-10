@@ -1,19 +1,19 @@
 #####################################################################
-Tensor network simulation (:mod:`qiskit_aqc.simulation`)
+Tensor network simulation (:mod:`qiskit_aqc.tensor`)
 #####################################################################
 
-.. automodule:: qiskit_aqc.simulation
+.. automodule:: qiskit_aqc.tensor
    :no-members:
    :no-inherited-members:
    :no-special-members:
 
-.. currentmodule:: qiskit_aqc.simulation
+.. currentmodule:: qiskit_aqc.tensor
 
 Available backends
 ==================
 
-* :mod:`qiskit_aqc.simulation.aer`
-* :mod:`qiskit_aqc.simulation.quimb`
+* :mod:`qiskit_aqc.tensor.aer`
+* :mod:`qiskit_aqc.tensor.quimb`
 
 Functions
 =========

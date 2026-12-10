@@ -17,10 +17,10 @@
 from qiskit_aqc import *
 from qiskit_aqc.ansatz_generation import *
 from qiskit_aqc.objective import *
-from qiskit_aqc.simulation import *
-from qiskit_aqc.simulation.aer import *
-from qiskit_aqc.simulation.explicit_gradient import *
-from qiskit_aqc.simulation.quimb import *
+from qiskit_aqc.tensor import *
+from qiskit_aqc.tensor.aer import *
+from qiskit_aqc.tensor.explicit_gradient import *
+from qiskit_aqc.tensor.quimb import *
 
 
 def test_star_imports():

@@ -24,7 +24,7 @@ from qiskit.circuit import QuantumCircuit
 from qiskit.utils.deprecation import deprecate_func
 
 if TYPE_CHECKING:  # pragma: no cover
-    from .simulation.abstract import (
+    from .tensor.abstract import (
         TensorNetworkSimulationSettings,
         TensorNetworkState,
     )
@@ -68,7 +68,7 @@ class MaximizeStateFidelity:
         self._simulation_settings = settings
         self._target_tensornetwork = target
         if settings is not None:
-            from .simulation.abstract import _preprocess_for_gradient
+            from .tensor.abstract import _preprocess_for_gradient
 
             self._preprocessed = _preprocess_for_gradient(self, settings)
 
@@ -91,7 +91,7 @@ class MaximizeStateFidelity:
 
     def loss_function(self, x: np.ndarray) -> tuple[float, np.ndarray]:
         """Evaluate ``(objective_value, gradient)`` of function at point ``x``."""
-        from .simulation.abstract import _compute_objective_and_gradient
+        from .tensor.abstract import _compute_objective_and_gradient
 
         return _compute_objective_and_gradient(
             self, self._simulation_settings, self._preprocessed, x

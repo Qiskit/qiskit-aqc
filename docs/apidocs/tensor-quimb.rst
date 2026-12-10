@@ -1,8 +1,8 @@
 ##########################################################################
-Quimb simulation backend (:mod:`qiskit_aqc.simulation.quimb`)
+Quimb simulation backend (:mod:`qiskit_aqc.tensor.quimb`)
 ##########################################################################
 
-.. automodule:: qiskit_aqc.simulation.quimb
+.. automodule:: qiskit_aqc.tensor.quimb
    :no-members:
    :no-inherited-members:
    :no-special-members:

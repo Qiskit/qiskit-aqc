@@ -23,7 +23,7 @@ from qiskit_aqc.ansatz_generation import (
     generate_ansatz_from_circuit,
 )
 from qiskit_aqc.objective import MaximizeStateFidelity
-from qiskit_aqc.simulation import (
+from qiskit_aqc.tensor import (
     compute_overlap,
     tensornetwork_from_circuit,
 )
