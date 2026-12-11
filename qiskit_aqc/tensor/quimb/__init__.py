@@ -127,7 +127,9 @@ class QuimbSimulator(TensorNetworkSimulationSettings):
         gates = qiskit_quimb.quimb_gates(qc)
         circ.apply_gates(gates, progbar=self.progbar)
         if out_state is not None:
-            out_state[:] = np.squeeze(circ.psi.to_dense())
+            # Quimb makes qubit 0 the most significant bit; Qiskit makes it the least.
+            dense = np.asarray(circ.psi.to_dense()).reshape([2] * qc.num_qubits)
+            out_state[:] = dense.transpose().reshape(-1)
         return circ
 
 

@@ -1,0 +1,8 @@
+---
+fixes:
+  - |
+    Fixed the qubit ordering of the ``out_state`` array that the Quimb backend
+    fills in :func:`~qiskit_aqc.tensor.tensornetwork_from_circuit` and
+    :func:`~qiskit_aqc.tensor.apply_circuit_to_state`.  It now follows
+    Qiskit's convention, with qubit 0 as the least-significant bit, matching
+    the Aer backend.  Previously, the qubit order was reversed.
