@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "qiskit-aqc"
-version = "0.3.0"
+version = "0.4.0"
 description = "Approximate quantum compilation with tensor networks"
 readme = "README.md"
 license = {file = "LICENSE.txt"}
