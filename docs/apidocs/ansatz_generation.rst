@@ -1,13 +1,13 @@
 ####################################################################
-Ansatz generation (:mod:`qiskit_addon_aqc_tensor.ansatz_generation`)
+Ansatz generation (:mod:`qiskit_aqc.ansatz_generation`)
 ####################################################################
 
-.. automodule:: qiskit_addon_aqc_tensor.ansatz_generation
+.. automodule:: qiskit_aqc.ansatz_generation
    :no-members:
    :no-inherited-members:
    :no-special-members:
 
-.. currentmodule:: qiskit_addon_aqc_tensor.ansatz_generation
+.. currentmodule:: qiskit_aqc.ansatz_generation
 
 .. autosummary::
     :toctree: ../stubs/

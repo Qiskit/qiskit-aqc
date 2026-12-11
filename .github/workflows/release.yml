@@ -73,7 +73,7 @@ jobs:
       - github
     environment:
       name: pypi
-      url: https://pypi.org/p/qiskit-addon-aqc-tensor
+      url: https://pypi.org/p/qiskit-aqc
     permissions:
       id-token: write
     steps:

@@ -21,10 +21,9 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 from qiskit.circuit import QuantumCircuit
-from qiskit.utils.deprecation import deprecate_func
 
 if TYPE_CHECKING:  # pragma: no cover
-    from .simulation.abstract import (
+    from .tensor.abstract import (
         TensorNetworkSimulationSettings,
         TensorNetworkState,
     )
@@ -43,8 +42,9 @@ class MaximizeStateFidelity:
     point, :math:`V(\vec\theta) |0\rangle`, and the target state,
     :math:`| \psi_\mathrm{target} \rangle`.
 
-    When called with an :class:`~numpy.ndarray` of parameters, this object will return
-    ``(objective_value, gradient)`` as a ``tuple[float, numpy.ndarray]``.
+    When called with an :class:`~numpy.ndarray` of parameters, the
+    :meth:`loss_function` method returns ``(objective_value, gradient)`` as a
+    ``tuple[float, numpy.ndarray]``.
     """
 
     def __init__(
@@ -68,30 +68,13 @@ class MaximizeStateFidelity:
         self._simulation_settings = settings
         self._target_tensornetwork = target
         if settings is not None:
-            from .simulation.abstract import _preprocess_for_gradient
+            from .tensor.abstract import _preprocess_for_gradient
 
             self._preprocessed = _preprocess_for_gradient(self, settings)
 
-    @deprecate_func(
-        since="0.2.0",
-        package_name="qiskit-addon-aqc-tensor",
-        removal_timeline="no earlier than v0.4.0",
-        additional_msg=(
-            "Going forward, the ``loss_function`` method should be called "
-            "instead of calling the instance directly."
-        ),
-    )
-    def __call__(self, x: np.ndarray) -> tuple[float, np.ndarray]:  # pragma: no cover
-        """Evaluate ``(objective_value, gradient)`` of function at point ``x``.
-
-        This method is DEPRECATED since v0.2.  The
-        :meth:`~.MaximizeStateFidelity.loss_function` method should be called instead.
-        """
-        return self.loss_function(x)
-
     def loss_function(self, x: np.ndarray) -> tuple[float, np.ndarray]:
         """Evaluate ``(objective_value, gradient)`` of function at point ``x``."""
-        from .simulation.abstract import _compute_objective_and_gradient
+        from .tensor.abstract import _compute_objective_and_gradient
 
         return _compute_objective_and_gradient(
             self, self._simulation_settings, self._preprocessed, x
@@ -103,36 +86,7 @@ class MaximizeStateFidelity:
         return self._target_tensornetwork
 
 
-class OneMinusFidelity(MaximizeStateFidelity):
-    """DEPRECATED objective function, equivalent to :class:`.MaximizeStateFidelity`."""
-
-    @deprecate_func(
-        since="0.2.0",
-        package_name="qiskit-addon-aqc-tensor",
-        removal_timeline="no earlier than v0.4.0",
-        additional_msg="This class has been renamed to ``MaximizeStateFidelity``.",
-    )
-    def __init__(
-        self,
-        target: TensorNetworkState,
-        ansatz: QuantumCircuit,
-        settings: TensorNetworkSimulationSettings,
-    ):  # pragma: no cover
-        """Initialize the objective function.
-
-        The :class:`.OneMinusFidelity` class is DEPRECATED since v0.2.
-        Please migrate to :class:`.MaximizeStateFidelity` as soon as possible.
-
-        Args:
-            ansatz: Parametrized ansatz circuit.
-            target: Target state in tensor-network representation.
-            settings: Tensor network simulation settings.
-        """
-        super().__init__(target, ansatz, settings)
-
-
 # Reminder: update the RST file in docs/apidocs when adding new interfaces.
 __all__ = [
     "MaximizeStateFidelity",
-    "OneMinusFidelity",
 ]

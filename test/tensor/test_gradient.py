@@ -18,18 +18,18 @@ from qiskit import QuantumCircuit, transpile
 from qiskit.circuit import Parameter
 from qiskit.circuit.library import XXPlusYYGate, efficient_su2, n_local
 
-from qiskit_addon_aqc_tensor.objective import MaximizeStateFidelity
-from qiskit_addon_aqc_tensor.simulation import (
+from qiskit_aqc.objective import MaximizeStateFidelity
+from qiskit_aqc.tensor import (
     apply_circuit_to_state,
     compute_overlap,
     tensornetwork_from_circuit,
 )
-from qiskit_addon_aqc_tensor.simulation.abstract import (
+from qiskit_aqc.tensor.abstract import (
     _compute_objective_and_gradient,
     _preprocess_for_gradient,
 )
-from qiskit_addon_aqc_tensor.simulation.aer import is_aer_available
-from qiskit_addon_aqc_tensor.simulation.explicit_gradient import _basis_gates
+from qiskit_aqc.tensor.aer import is_aer_available
+from qiskit_aqc.tensor.explicit_gradient import _basis_gates
 
 
 def _get_random_bool() -> bool:

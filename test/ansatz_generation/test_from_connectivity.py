@@ -16,8 +16,8 @@ from qiskit.circuit import QuantumCircuit
 from qiskit.circuit.random import random_circuit
 from qiskit.quantum_info import Operator, Statevector, process_fidelity, state_fidelity
 
-from qiskit_addon_aqc_tensor import generate_ansatz_from_circuit
-from qiskit_addon_aqc_tensor.ansatz_generation import KAK
+from qiskit_aqc import generate_ansatz_from_circuit
+from qiskit_aqc.ansatz_generation import KAK
 
 # pylint: disable=no-self-use
 
