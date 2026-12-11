@@ -94,7 +94,7 @@ nbtest = [
 style = [
     "autoflake==2.4.0",
     "black[jupyter]~=26.5",
-    "ruff==0.16.0",
+    "ruff==0.17.6",
     "nbqa>=1.6.0",
 ]
 lint = [
@@ -144,6 +144,7 @@ target-version = "py311"
 
 [tool.ruff.lint]
 preview = true  # necessary currently to enable CPY rule
+explicit-preview-rules = true
 ignore = [
     "E501",  # line too long
 ]
