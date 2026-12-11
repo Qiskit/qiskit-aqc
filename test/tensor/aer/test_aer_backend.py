@@ -60,8 +60,8 @@ class TestQiskitAerBackend:
         assert e_info.value.args[0] == "simulator must be of type AerSimulator."
 
     def test_invalid_simulator_settings(self, bell_qc, AerSimulator):
+        simulator = AerSimulator(method="automatic")
         with pytest.raises(ValueError) as e_info:
-            simulator = AerSimulator(method="automatic")
             tensornetwork_from_circuit(bell_qc, simulator)
         assert (
             e_info.value.args[0]

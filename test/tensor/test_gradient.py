@@ -80,7 +80,7 @@ def _generate_random_ansatz(num_qubits: int):
 
 
 def _get_random_thetas(num_parameters: int):
-    return np.pi * (2 * np.random.rand(num_parameters) - 1)
+    return np.pi * (2 * np.random.default_rng().random(num_parameters) - 1)
 
 
 def _random_unentangled_circuit(num_qubits: int) -> QuantumCircuit:
@@ -88,7 +88,7 @@ def _random_unentangled_circuit(num_qubits: int) -> QuantumCircuit:
     Generates a random unentangled circuit for debugging and testing.
     """
     qc = QuantumCircuit(num_qubits)
-    thetas = np.pi * (2 * np.random.rand(num_qubits, 3) - 1)
+    thetas = np.pi * (2 * np.random.default_rng().random((num_qubits, 3)) - 1)
     for i in range(num_qubits):
         qc.h(i)
         qc.rz(float(thetas[i, 0]), i)
