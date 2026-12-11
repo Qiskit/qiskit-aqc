@@ -16,6 +16,7 @@ from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
 
 from qiskit_aqc.tensor import (
+    apply_circuit_to_state,
     tensornetwork_from_circuit,
 )
 
@@ -35,3 +36,16 @@ class TestExactStatevector:
         out_state = np.zeros([8], dtype=complex)
         tensornetwork_from_circuit(qc, available_backend_fixture, out_state=out_state)
         assert abs(np.vdot(Statevector(qc).data, out_state)) == pytest.approx(1)
+
+    def test_apply_circuit_to_state_statevector(self, available_backend_fixture):
+        qc0 = QuantumCircuit(3)
+        qc0.x(0)
+        qc1 = QuantumCircuit(3)
+        qc1.h(1)
+        qc1.cx(1, 2)
+        qc1.ryy(0.3, 0, 1)
+        psi0 = tensornetwork_from_circuit(qc0, available_backend_fixture)
+        out_state = np.zeros([8], dtype=complex)
+        apply_circuit_to_state(qc1, psi0, available_backend_fixture, out_state=out_state)
+        expected = Statevector(qc0.compose(qc1)).data
+        assert abs(np.vdot(expected, out_state)) == pytest.approx(1)
