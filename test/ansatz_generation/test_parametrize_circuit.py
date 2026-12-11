@@ -17,7 +17,7 @@ from qiskit.circuit.library import GlobalPhaseGate
 from qiskit.circuit.random import random_circuit
 from qiskit.quantum_info import Operator, Statevector
 
-from qiskit_addon_aqc_tensor import parametrize_circuit
+from qiskit_aqc import parametrize_circuit
 
 # pylint: disable=no-self-use
 

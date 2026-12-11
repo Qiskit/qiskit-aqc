@@ -11,13 +11,13 @@
 # that they have been altered from the originals.
 r"""Functions for computing the gradient of :math:`\langle 0 | V^{\dagger}(\vec\theta) | \psi \rangle`.
 
-The purpose of this module is to enable the objective function evaluation (:mod:`qiskit_addon_aqc_tensor.objective`)
+The purpose of this module is to enable the objective function evaluation (:mod:`qiskit_aqc.objective`)
 to have access to the gradient alongside the function's value.
 
-This module depends on the abstract tensor-network interface provided by :mod:`qiskit_addon_aqc_tensor.simulation`
+This module depends on the abstract tensor-network interface provided by :mod:`qiskit_aqc.tensor`
 and is thus agnostic to the tensor-network backend used.
 
-.. currentmodule:: qiskit_addon_aqc_tensor.gradient
+.. currentmodule:: qiskit_aqc.gradient
 
 .. autosummary::
     :toctree: ../stubs/

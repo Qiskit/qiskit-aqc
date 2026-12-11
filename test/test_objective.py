@@ -15,8 +15,8 @@ import pytest
 from qiskit import QuantumCircuit
 from qiskit.circuit import Parameter
 
-from qiskit_addon_aqc_tensor.objective import MaximizeStateFidelity
-from qiskit_addon_aqc_tensor.simulation import (
+from qiskit_aqc.objective import MaximizeStateFidelity
+from qiskit_aqc.tensor import (
     tensornetwork_from_circuit,
 )
 
