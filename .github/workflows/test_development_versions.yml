@@ -21,11 +21,11 @@ jobs:
       max-parallel: 4
       matrix:
         os: [ubuntu-latest]
-        python-version: ['3.11', '3.14']
+        python-version: ['3.11', '3.15']
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Upgrade pip
@@ -33,7 +33,7 @@ jobs:
           python -m pip install --upgrade pip
       - name: Install tools from pypi
         run: |
-          python -m pip install tox build extremal-python-dependencies==0.0.5
+          python -m pip install tox build 'extremal-python-dependencies<2'
       - name: Build Qiskit SDK development wheel
         run: |
           git clone https://github.com/Qiskit/qiskit
@@ -70,11 +70,28 @@ jobs:
         shell: bash
         run: >-
           extremal-python-dependencies pin-dependencies --inplace
-          "qiskit @ file:$(echo qiskit/dist/*.whl)"
-          "qiskit-ibm-runtime @ file:$(echo qiskit-ibm-runtime/dist/*.whl)"
-          "qiskit-addon-utils @ file:$(echo qiskit-addon-utils/dist/*.whl)"
-          "qiskit-quimb @ file:$(echo qiskit-quimb/dist/*.whl)"
-          "quimb @ file:$(echo quimb/dist/*.whl)"
+          "qiskit @ file:$PWD/$(echo qiskit/dist/*.whl)"
+          "qiskit-ibm-runtime @ file:$PWD/$(echo qiskit-ibm-runtime/dist/*.whl)"
+          "qiskit-addon-utils @ file:$PWD/$(echo qiskit-addon-utils/dist/*.whl)"
+          "qiskit-quimb @ file:$PWD/$(echo qiskit-quimb/dist/*.whl)"
+          "quimb @ file:$PWD/$(echo quimb/dist/*.whl)"
+      # scipy 2.0 requires Python 3.12, so the 3.11 leg has no wheel.
+      # The channel is slow, and a read timeout surfaces as "No matching
+      # distribution found" rather than as a timeout.
+      - name: Pin scipy pre-release
+        if: matrix.python-version != '3.11'
+        shell: bash
+        run: |
+          if ! pip download --no-deps --pre -d scipy-prerelease \
+            --timeout 60 \
+            -i https://pypi.anaconda.org/scientific-python-nightly-wheels/simple \
+            scipy
+          then
+            echo "::warning::Could not download the scipy pre-release; testing against the released scipy instead."
+            exit 0
+          fi
+          extremal-python-dependencies pin-dependencies --inplace \
+            "scipy @ file:$PWD/$(echo scipy-prerelease/*.whl)"
       - name: Test using tox environment
         run: |
           tox -e py,notebook,quimb-only,aer-only --parallel --parallel-no-spinner

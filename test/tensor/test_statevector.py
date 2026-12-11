@@ -15,7 +15,7 @@ import pytest
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
 
-from qiskit_addon_aqc_tensor.simulation import (
+from qiskit_aqc.tensor import (
     tensornetwork_from_circuit,
 )
 

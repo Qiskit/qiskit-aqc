@@ -75,7 +75,7 @@ def parametrize_circuit(
        :include-source:
        :context: close-figs
 
-       from qiskit_addon_aqc_tensor import parametrize_circuit
+       from qiskit_aqc import parametrize_circuit
 
        ansatz, initial_params = parametrize_circuit(qc)
        ansatz.draw("mpl")

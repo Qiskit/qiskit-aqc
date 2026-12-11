@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install dependencies
@@ -51,13 +51,42 @@ jobs:
         shell: bash
         run: |
           mkdir artifact
-          cp -a docs/_build/html artifact/qiskit-addon-aqc-tensor-htmldocs
+          cp -a docs/_build/html artifact/qiskit-aqc-htmldocs
       - name: Upload nice docs artifact
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: qiskit-addon-aqc-tensor-htmldocs
+          name: qiskit-aqc-htmldocs
           path: ./artifact
+
+  doctest:
+    name: run doctests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full history is needed by reno, which the doctest build invokes
+          # to render the release notes page.
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install tox
+          sudo apt-get update
+          # pandoc is required by nbsphinx, which the doctest build invokes.
+          sudo apt-get install -y pandoc
+      - name: Tell reno to name the upcoming release after the branch we are on
+        shell: bash
+        run: |
+          sed -i.bak -e '/unreleased_version_title:*/d' releasenotes/config.yaml
+          echo unreleased_version_title: \"Upcoming release \(\`\`${GITHUB_REF_NAME}\`\`\)\" >> releasenotes/config.yaml
+      - name: Run doctests
+        run: |
+          tox -e doctest
 
   deploy:
     name: deploy docs

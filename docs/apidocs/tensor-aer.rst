@@ -1,8 +1,8 @@
 ######################################################################
-Aer simulation backend (:mod:`qiskit_addon_aqc_tensor.simulation.aer`)
+Aer simulation backend (:mod:`qiskit_aqc.tensor.aer`)
 ######################################################################
 
-.. automodule:: qiskit_addon_aqc_tensor.simulation.aer
+.. automodule:: qiskit_aqc.tensor.aer
    :no-members:
    :no-inherited-members:
    :no-special-members:

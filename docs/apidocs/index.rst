@@ -1,5 +1,5 @@
 =========================================
-``qiskit-addon-aqc-tensor`` API Reference
+``qiskit-aqc`` API Reference
 =========================================
 
 .. toctree::
@@ -7,6 +7,6 @@
 
    ansatz_generation
    objective
-   simulation
-   simulation-aer
-   simulation-quimb
+   tensor
+   tensor-aer
+   tensor-quimb

@@ -1,0 +1,7 @@
+---
+upgrade:
+  - |
+    The ``OneMinusFidelity`` class and the ``MaximizeStateFidelity.__call__``
+    method, both deprecated since version 0.2.0, have been removed.  Use
+    :class:`.MaximizeStateFidelity` and its
+    :meth:`~.MaximizeStateFidelity.loss_function` method instead.
