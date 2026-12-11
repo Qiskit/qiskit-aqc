@@ -14,9 +14,19 @@
 
 from __future__ import annotations
 
+import warnings
 from importlib.metadata import PackageNotFoundError, version
 
 from .ansatz_generation import generate_ansatz_from_circuit, parametrize_circuit
+
+warnings.warn(
+    "The qiskit-addon-aqc-tensor package has been deprecated upon its final "
+    "release, v0.3.2.  It has been renamed to qiskit-aqc.  Install qiskit-aqc "
+    "and import from qiskit_aqc to receive further updates.  The "
+    "qiskit_addon_aqc_tensor.simulation module is now qiskit_aqc.tensor.",
+    category=DeprecationWarning,
+    stacklevel=2,
+)
 
 try:
     __version__ = version("qiskit-addon-aqc-tensor")
