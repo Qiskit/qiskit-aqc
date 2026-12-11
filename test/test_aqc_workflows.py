@@ -18,12 +18,12 @@ from qiskit_addon_utils.problem_generators import (
 )
 from scipy.optimize import minimize
 
-from qiskit_addon_aqc_tensor.ansatz_generation import (
+from qiskit_aqc.ansatz_generation import (
     AnsatzBlock,
     generate_ansatz_from_circuit,
 )
-from qiskit_addon_aqc_tensor.objective import MaximizeStateFidelity
-from qiskit_addon_aqc_tensor.simulation import (
+from qiskit_aqc.objective import MaximizeStateFidelity
+from qiskit_aqc.tensor import (
     compute_overlap,
     tensornetwork_from_circuit,
 )

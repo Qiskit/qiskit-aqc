@@ -7,7 +7,7 @@ Explanatory material on AQC-Tensor
 Background
 ----------
 
-With this Qiskit addon, you can compress the *initial portion* of a circuit
+With this package, you can compress the *initial portion* of a circuit
 using Approximate Quantum Compilation (AQC) with tensor networks,
 following the method introduced by Ref. [1]_.
 
@@ -120,16 +120,16 @@ For this reason, if you are attempting to experiment with AQC-Tensor on a toy pr
 Objective function
 ~~~~~~~~~~~~~~~~~~
 
-Currently, this addon provides one very simple objective, :class:`.MaximizeStateFidelity`, whose :meth:`~.MaximizeStateFidelity.loss_function` is equivalent to Eq. (7) in Ref. [1]_.  When called with an array of parameters, the :meth:`~.MaximizeStateFidelity.loss_function` method returns the value and gradient of the objective function as a 2-tuple.
+Currently, this package provides one very simple objective, :class:`.MaximizeStateFidelity`, whose :meth:`~.MaximizeStateFidelity.loss_function` is equivalent to Eq. (7) in Ref. [1]_.  When called with an array of parameters, the :meth:`~.MaximizeStateFidelity.loss_function` method returns the value and gradient of the objective function as a 2-tuple.
 
 Gradient
 ~~~~~~~~
 
 This package provides a few different methods for calculating the gradient.
 
-The Aer backend always uses the explicit gradient code in the :mod:`~qiskit_addon_aqc_tensor.simulation.explicit_gradient` module.
+The Aer backend always uses the explicit gradient code in the :mod:`~qiskit_aqc.tensor.explicit_gradient` module.
 
-The Quimb backend will typically be used with an automatic differentiation backend; the user selects a backend from among those supported by Quimb.  Alternatively, you can instead pass ``"explicit"`` as the ``autodiff_backend`` when instantiating the :class:`.QuimbSimulator` object; in this case, the :mod:`~qiskit_addon_aqc_tensor.simulation.explicit_gradient` module will be used.  It is only recommended to use explicit gradients with Quimb's eager :class:`~quimb.tensor.CircuitMPS` simulator, not the lazy :class:`~quimb.tensor.Circuit` simulator.
+The Quimb backend will typically be used with an automatic differentiation backend; the user selects a backend from among those supported by Quimb.  Alternatively, you can instead pass ``"explicit"`` as the ``autodiff_backend`` when instantiating the :class:`.QuimbSimulator` object; in this case, the :mod:`~qiskit_aqc.tensor.explicit_gradient` module will be used.  It is only recommended to use explicit gradients with Quimb's eager :class:`~quimb.tensor.CircuitMPS` simulator, not the lazy :class:`~quimb.tensor.Circuit` simulator.
 
 Regardless of which backend you choose, the gradient code can understand linear parameter expressions (`ParameterExpression` objects).  This support is essential, as linear expressions are returned by the ansatz generation code.
 

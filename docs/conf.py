@@ -21,9 +21,9 @@ import re
 import sys
 from pathlib import Path
 
-import qiskit_addon_aqc_tensor
+import qiskit_aqc
 
-project = "AQC-Tensor"
+project = "Qiskit AQC"
 copyright = "2024"  # pylint: disable=redefined-builtin
 author = "IBM Quantum"
 
@@ -31,7 +31,7 @@ _rootdir = Path(__file__).parent.parent
 sys.path.insert(0, str(_rootdir))
 
 # The full version, including alpha/beta/rc tags
-release = qiskit_addon_aqc_tensor.__version__
+release = qiskit_aqc.__version__
 # The short X.Y version
 version = ".".join(release.split(".")[:2])
 
@@ -51,7 +51,6 @@ extensions = [
     "reno.sphinxext",
     "nbsphinx",
     "sphinx_copybutton",
-    "sphinx_reredirects",
     "sphinx.ext.intersphinx",
     "qiskit_sphinx_theme",
 ]
@@ -60,7 +59,7 @@ numfig_format = {"table": "Table %s"}
 language = "en"
 pygments_style = "colorful"
 add_module_names = False
-modindex_common_prefix = ["qiskit_addon_aqc_tensor."]
+modindex_common_prefix = ["qiskit_aqc."]
 
 html_theme = "qiskit-ecosystem"
 html_title = f"{project} {release}"
@@ -85,12 +84,6 @@ autodoc_default_options = {
 napoleon_google_docstring = True
 napoleon_numpy_docstring = False
 
-# `CircuitBase` lives in a `TYPE_CHECKING` block but does not yet exist in a
-# the latest quimb release (1.14.0), so sphinx-autodoc-typehints cannot import
-# it at doc-build time.  After quimb 1.14.1 is released, the following line can
-# be removed.
-suppress_warnings = ["sphinx_autodoc_typehints.guarded_import"]
-
 
 # nbsphinx options (for tutorials)
 nbsphinx_timeout = 180
@@ -106,28 +99,6 @@ exclude_patterns = [
 # matplotlib.sphinxext.plot_directive options
 plot_html_show_formats = False
 plot_formats = ["svg"]
-
-# ----------------------------------------------------------------------------------
-# Redirects
-# ----------------------------------------------------------------------------------
-
-_inlined_apis = [
-    ("qiskit_addon_aqc_tensor.objective", "MaximizeStateFidelity"),
-    ("qiskit_addon_aqc_tensor.simulation", "TensorNetworkState"),
-    ("qiskit_addon_aqc_tensor.simulation", "TensorNetworkSimulationSettings"),
-    ("qiskit_addon_aqc_tensor.simulation", "tensornetwork_from_circuit"),
-    ("qiskit_addon_aqc_tensor.simulation", "apply_circuit_to_state"),
-    ("qiskit_addon_aqc_tensor.simulation", "compute_overlap"),
-]
-
-redirects = {
-    "stubs/qiskit_addon_aqc_tensor.ansatz_generation.generate_ansatz_from_circuit": "../apidocs/qiskit-addon-aqc-tensor.html#qiskit_addon_aqc_tensor.generate_ansatz_from_circuit",
-    **{
-        f"stubs/{module}.{name}": f"../apidocs/{module.split('.')[-1]}.html#{module}.{name}"
-        for module, name in _inlined_apis
-    },
-}
-
 
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
@@ -182,7 +153,7 @@ def linkcode_resolve(domain, info):
 
     module_name = info["module"]
     module = sys.modules.get(module_name)
-    if module is None or "qiskit_addon_aqc_tensor" not in module_name:
+    if module is None or "qiskit_aqc" not in module_name:
         return None
 
     def is_valid_code_object(obj):
@@ -207,9 +178,9 @@ def linkcode_resolve(domain, info):
         full_file_name = inspect.getsourcefile(obj)
     except TypeError:
         return None
-    if full_file_name is None or "/qiskit_addon_aqc_tensor/" not in full_file_name:
+    if full_file_name is None or "/qiskit_aqc/" not in full_file_name:
         return None
-    file_name = full_file_name.split("/qiskit_addon_aqc_tensor/")[-1]
+    file_name = full_file_name.split("/qiskit_aqc/")[-1]
 
     try:
         source, lineno = inspect.getsourcelines(obj)
@@ -218,4 +189,4 @@ def linkcode_resolve(domain, info):
     else:
         ending_lineno = lineno + len(source) - 1
         linespec = f"#L{lineno}-L{ending_lineno}"
-    return f"https://github.com/Qiskit/qiskit-addon-aqc-tensor/tree/{GITHUB_BRANCH}/qiskit_addon_aqc_tensor/{file_name}{linespec}"
+    return f"https://github.com/Qiskit/qiskit-aqc/tree/{GITHUB_BRANCH}/qiskit_aqc/{file_name}{linespec}"
