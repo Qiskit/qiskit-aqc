@@ -98,7 +98,7 @@ style = [
 ]
 lint = [
     "qiskit-aqc[style]",
-    "mypy==2.4.1",
+    "mypy==2.5.0",
     "reno>=3.4.0",
     "pylint==4.2.1",
 ]
